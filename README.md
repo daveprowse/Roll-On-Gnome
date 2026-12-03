@@ -98,9 +98,16 @@ gnome-extensions prefs roll-on-gnome@daveprowse.github.io
 - **The preferences window shows an error about a missing key, or no dice appear:** the compiled schema in the install folder is out of date. Run `glib-compile-schemas` on the extension's `schemas` folder (or reinstall from the zip) and reload the shell.
 - **Nothing happens when I press the shortcut:** another program or extension may own that key combination. Pick a different one in the preferences.
 - **Look at the log:** problems are logged with the extension's ID:
-  ```
+  ```console
   journalctl -b -o cat /usr/bin/gnome-shell | grep "roll-on-gnome"
   ```
+
+- **Clear any shortcuts that you added for individual dice rolls:** To remove settings/shortcuts that are remembered by GNOME, use the following command:
+
+  ```console
+  dconf reset -f /org/gnome/shell/extensions/roll-on-gnome/
+  ```
+
 - **Reporting a bug:** include your GNOME version, whether you are on Wayland or X11, how many monitors you have, and the log lines above.
 
 ## License
