@@ -94,7 +94,7 @@ function convexHull(points) {
 }
 
 const RING_Z = 0.12;
-const LIGHT = normalize([-0.35, -0.55, 0.75]);
+const LIGHT = [-0.3522, -0.5535, 0.7547];
 
 function toView(p, yaw, pitch) {
     const cy = Math.cos(rad(yaw));
@@ -177,8 +177,10 @@ function buildD8() {
     return buildSolid(raw, 30, 28);
 }
 
-const D10 = buildD10();
-const D8 = buildD8();
+let d10 = null;
+let d8 = null;
+const getD10 = () => (d10 ??= buildD10());
+const getD8 = () => (d8 ??= buildD8());
 
 function drawSolid(cr, size, solid, label, palette) {
     const {faces, hull, bounds, labelFace} = solid;
@@ -237,7 +239,7 @@ function drawSolid(cr, size, solid, label, palette) {
     drawLabel(cr, label, cx, cy, fontSize, [1, 1, 1], true);
 }
 
-const BALL_FACETS = (() => {
+function buildBallFacets() {
     const count = 100;
     const golden = Math.PI * (3 - Math.sqrt(5));
     const points = [];
@@ -248,7 +250,10 @@ const BALL_FACETS = (() => {
         points.push([r * Math.cos(a), y, r * Math.sin(a)]);
     }
     return points;
-})();
+}
+
+let ballFacets = null;
+const getBallFacets = () => (ballFacets ??= buildBallFacets());
 
 function drawBall(cr, size, label, palette) {
     const cx = size / 2;
@@ -273,7 +278,7 @@ function drawBall(cr, size, label, palette) {
     cr.stroke();
 
     cr.newPath();
-    for (const [x, y, z] of BALL_FACETS) {
+    for (const [x, y, z] of getBallFacets()) {
         if (z <= 0.1)
             continue;
         cr.save();
@@ -467,9 +472,9 @@ class RollOnGnomeDie extends St.DrawingArea {
             } else if (this._sides === 100) {
                 drawBall(cr, size, label, PALETTES.ball);
             } else if (this._sides === 10) {
-                drawSolid(cr, size, D10, label, this._kind === 'tens' ? PALETTES.tens : PALETTES[10]);
+                drawSolid(cr, size, getD10(), label, this._kind === 'tens' ? PALETTES.tens : PALETTES[10]);
             } else if (this._sides === 8) {
-                drawSolid(cr, size, D8, label, PALETTES[8]);
+                drawSolid(cr, size, getD8(), label, PALETTES[8]);
             } else {
                 let style = 'normal';
                 let palette = PALETTES[this._sides];

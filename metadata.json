@@ -12,6 +12,6 @@
   ],
   "settings-schema": "org.gnome.shell.extensions.roll-on-gnome",
   "url": "https://github.com/daveprowse/Roll-On-Gnome",
-  "version-name": "1.0",
-  "version": 1
+  "version-name": "2.0",
+  "version": 2
 }

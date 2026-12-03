@@ -6,7 +6,7 @@ import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-import {SHELL_MAJOR} from './version.js';
+import {shellMajor} from './version.js';
 import {DiceActor, DIE_SIZE, PERCENT_DIE_SIZE, faceRange} from './dice.js';
 
 const TUMBLE_MS = 1200;
@@ -55,7 +55,7 @@ export class Roller {
     _reduceMotion() {
         if (this._settings.get_boolean('always-tumble'))
             return false;
-        if (SHELL_MAJOR < 51)
+        if (shellMajor() < 51)
             return false;
         return St.Settings.get().reducedMotion === St.ReducedMotion.REDUCE;
     }
@@ -65,7 +65,7 @@ export class Roller {
         const ball = sides === 100 && this._settings.get_string('d100-style') === 'ball';
         const percentile = sides === 100 && !ball;
 
-        this._clear();
+        this.destroy();
 
         const monitor = this._monitor();
         const values = Array.from({length: count}, () => GLib.random_int_range(1, sides + 1));
@@ -111,10 +111,6 @@ export class Roller {
 
         this._flicker(total, showTotal, FLICKER_MS, 0, true);
         return {values, total};
-    }
-
-    destroy() {
-        this._clear();
     }
 
     _createFaces(sides, values, percentile, monitor) {
@@ -237,6 +233,7 @@ export class Roller {
         for (const face of this._faces)
             face.die.setValue(this._randomValue(face));
 
+        this._removeFlicker();
         this._flickerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delays[index], () => {
             this._flickerId = 0;
             this._flicker(total, showTotal, delays, index + 1, pop);
@@ -245,23 +242,32 @@ export class Roller {
     }
 
     _startHold() {
+        this._removeHold();
         this._holdId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, HOLD_MS, () => {
             this._holdId = 0;
             this._tween(FADE_MS, t => this._setOpacity(Math.round(255 * (1 - t))),
-                () => this._clear());
+                () => this.destroy());
             return GLib.SOURCE_REMOVE;
         });
     }
 
-    _clear() {
+    _removeFlicker() {
         if (this._flickerId) {
             GLib.Source.remove(this._flickerId);
             this._flickerId = 0;
         }
+    }
+
+    _removeHold() {
         if (this._holdId) {
             GLib.Source.remove(this._holdId);
             this._holdId = 0;
         }
+    }
+
+    destroy() {
+        this._removeFlicker();
+        this._removeHold();
         for (const id of this._tweenIds)
             GLib.Source.remove(id);
         this._tweenIds.clear();

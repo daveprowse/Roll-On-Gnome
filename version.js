@@ -3,4 +3,6 @@
 
 import {PACKAGE_VERSION} from 'resource:///org/gnome/shell/misc/config.js';
 
-export const SHELL_MAJOR = Number.parseInt(PACKAGE_VERSION.split('.')[0], 10);
+export function shellMajor() {
+    return Number.parseInt(PACKAGE_VERSION.split('.')[0], 10);
+}
