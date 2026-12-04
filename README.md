@@ -2,11 +2,13 @@
 
 Roll the dice on your GNOME™ desktop with **`Super+Alt+R`**. Includes d4, d6, d8, d10, d12, d20, percentile dice (2d10), and d100! Works on multi-monitor setups! 
 
+
+[<img src="https://daveprowse.github.io/Draw-On-Gnome/images/gnome-extensions.png" height="100">](https://extensions.gnome.org/extension/11938/roll-on-gnome/)
+
+
 *Designed for GNOME Shell 46-51.*
 
-<!-- Add the extensions.gnome.org badge here once the extension is approved. -->
-
-<!-- Add a demo GIF here, for example docs/demo.gif. -->
+> Note: This is part of my GNOME presenter suite of tools including [Draw on Gnome](https://extensions.gnome.org/extension/7921/draw-on-gnome/) and [Zoom in Gnome](https://extensions.gnome.org/extension/11757/zoom-in-gnome/). 
 
 ## Why this exists
 
