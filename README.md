@@ -8,8 +8,6 @@ Roll the dice on your GNOME™ desktop with **`Super+Alt+R`**. Includes d4, d6, 
 
 *Designed for GNOME Shell 46-51.*
 
-> Note: This is part of my GNOME presenter suite of tools including [Draw on Gnome](https://extensions.gnome.org/extension/7921/draw-on-gnome/) and [Zoom in Gnome](https://extensions.gnome.org/extension/11757/zoom-in-gnome/). 
-
 ## Why this exists
 
 I wanted a quick, honest, and fun way to make a random decision in front of other people while presenting.
