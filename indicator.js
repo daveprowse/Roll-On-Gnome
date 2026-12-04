@@ -42,7 +42,7 @@ export class DiceIndicator {
         this._buildSettings(menu);
 
         Main.panel.addToStatusArea(extension.uuid, this._button);
-        
+
         this._anchor = new St.Widget({width: 1, height: 1, opacity: 0, reactive: false});
         if (menuActor.get_parent() === Main.uiGroup)
             Main.uiGroup.insert_child_below(this._anchor, menuActor);
@@ -103,16 +103,8 @@ export class DiceIndicator {
     _buildSettings(menu) {
         menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         const item = new PopupMenu.PopupMenuItem('Settings');
-        item.connect('activate', () => this._openPreferences());
+        item.connect('activate', () => this._extension.openPreferences());
         menu.addMenuItem(item);
-    }
-
-    async _openPreferences() {
-        try {
-            await Main.extensionManager.openExtensionPrefs(this._extension.uuid, '', {});
-        } catch (e) {
-            console.error(`${this._extension.uuid}: could not open preferences: ${e.message}`);
-        }
     }
 
     _buildStepper(menu) {
@@ -250,7 +242,7 @@ export class DiceIndicator {
         this._history.unshift({sides, count, values, total});
         this._history.length = Math.min(this._history.length, HISTORY_SIZE);
         this._historyDirty = true;
-        
+
         if (!this._pointer?.visible)
             this._refreshHistory();
     }
